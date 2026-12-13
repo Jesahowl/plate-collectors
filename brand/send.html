@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Sending header</title>
+<script>
+(async () => {
+  const b = await (await fetch('x-header.png?v=' + Date.now())).blob();
+  if (window.opener) window.opener.postMessage({kind: 'cg-header', blob: b}, '*');
+  document.body.textContent = 'Sent. You can close this tab.';
+})();
+</script>
